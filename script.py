@@ -23,15 +23,6 @@ regexPatternForThingsInsideQuotes = r'"([^"]*)"' #Not heavily tested, googled it
 #-------------------FUNCTIONS GO HERE------------------
 
 
-def decodeJWT (undecodedJWT):
-    
-    global decodedHeader
-    global decodedPayload
-
-    decodedHeader = jwt.get_unverified_header(undecodedJWT) 
-    decodedPayload = jwt.decode(undecodedJWT, options={"verify_signature": False})
-          
-
 def takeUserInput():
 
     global JWTparameterName, JWT, HEADERSdictionary, URL
@@ -55,9 +46,17 @@ def makeHeadersADictionary():
     print(f"Headers Dictionary: {HEADERSdictionary}")
 
 
-def makeJWTADictionry(JWTparameterName, JWT):
+def decodeJWT (undecodedJWT):
+    
+    global decodedHeader
+    global decodedPayload
+    decodedHeader = jwt.get_unverified_header(undecodedJWT) 
+    decodedPayload = jwt.decode(undecodedJWT, options={"verify_signature": False})
+
+
+def makeJWTADictionry(_JWTparameterName, _JWT):
     JWTdictionary = {
-        JWTparameterName: JWT
+        _JWTparameterName: _JWT
     }
     return JWTdictionary
 

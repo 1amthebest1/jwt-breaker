@@ -84,18 +84,19 @@ def decodeJWT (undecodedJWT=None):
     
     global decodedJWTHeader, decodedJWTPayload, JWT
     if undecodedJWT == None:
-        undecodedJWT = JWT
+        undecodedJWT = JWT.copy()
     decodedJWTHeader = jwt.get_unverified_header(undecodedJWT) 
     decodedJWTPayload = jwt.decode(undecodedJWT, options={"verify_signature": False})
 
 
 def makeJWTADictionry(_JWTparameterName = None, _JWT = None):
+    global JWTparameterName, JWT
 
     if _JWTparameterName is None:
-        _JWTparameterName = JWTparameterName
+        _JWTparameterName = JWTparameterName.copy()
 
     if _JWT is None:
-        _JWT = JWT
+        _JWT = JWT.copy()
 
     JWTdictionary = {
         _JWTparameterName: _JWT
@@ -121,9 +122,9 @@ def doHTTP(_cookies, _callerFunction, _url=None, _headers=None):
     global URL, HEADERSdictionary
 
     if _url is None:
-        _url = URL
+        _url = URL.copy()
     if _headers is None:
-        _headers = HEADERSdictionary
+        _headers = HEADERSdictionary.copy()
     
     response = requests.get(_url, headers=_headers, cookies=_cookies)#, proxies=proxies, verify=False)
 
@@ -144,15 +145,15 @@ def checkValidStatusAndLenght():
 
 def testFlawedSignatureVerificationNONEattack(_JWTparameterName=None, _JWT=None):
 
-    global JWT, JWTparameterName, validResponseContentLength, validResponseStatus, decodedJWTHeader
-    _decodedJWTHeader=decodedJWTHeader
+    global JWT, JWTparameterName, validResponseContentLength, validResponseStatus, decodedJWTHeader, testWithContentLength
+    _decodedJWTHeader=decodedJWTHeader.copy()
     _encodedJWTHeader=None
 
     if _JWTparameterName is None:
-        _JWTparameterName = JWTparameterName
+        _JWTparameterName = JWTparameterName.copy()
 
     if _JWT is None:
-        _JWT = JWT
+        _JWT = JWT.copy()
 
     for key in _decodedJWTHeader:
         if key == "alg":
@@ -182,10 +183,10 @@ def authBypassViaFlawedSignatureVerificationNONEattack(_JWTparameterName=None, _
     _encodedJWTHeader=None
 
     if _JWTparameterName is None:
-        _JWTparameterName = JWTparameterName
+        _JWTparameterName = JWTparameterName.copy()
 
     if _JWT is None:
-        _JWT = JWT
+        _JWT = JWT.copy()
 
     for key in _decodedJWTHeader:
         if key == "alg":
@@ -213,7 +214,8 @@ def startExecution():
     makeHeadersADictionary()
     makeJWTADictionry()
     decodeJWT()
-    checkValidStatusAndLenght()
+    if testWithContentLength =='y' or 'Y':
+        checkValidStatusAndLenght()
     testFlawedSignatureVerificationNONEattack()
     authBypassViaFlawedSignatureVerificationNONEattack()
     

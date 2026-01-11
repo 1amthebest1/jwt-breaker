@@ -122,9 +122,9 @@ def doHTTP(_cookies, _callerFunction, _url=None, _headers=None):
     global URL, HEADERSdictionary
 
     if _url is None:
-        _url = URL.copy()
+        _url = URL
     if _headers is None:
-        _headers = HEADERSdictionary.copy()
+        _headers = HEADERSdictionary
     
     response = requests.get(_url, headers=_headers, cookies=_cookies)#, proxies=proxies, verify=False)
 
@@ -146,7 +146,7 @@ def checkValidStatusAndLenght():
 def testFlawedSignatureVerificationNONEattack(_JWTparameterName=None, _JWT=None):
 
     global JWT, JWTparameterName, validResponseContentLength, validResponseStatus, decodedJWTHeader, testWithContentLength
-    _decodedJWTHeader=decodedJWTHeader.copy()
+    _decodedJWTHeader=decodedJWTHeader
     _encodedJWTHeader=None
 
     if _JWTparameterName is None:
